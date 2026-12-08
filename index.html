@@ -30,7 +30,7 @@
       background: radial-gradient(circle at 50% 0%, #103c4f 0%, var(--bg-1) 65%);
       color: var(--text);
       min-height: 100vh;
-      padding: 14px 14px 48px;
+      padding: 14px 14px 52px;
       overflow-x: hidden;
     }
 
@@ -60,7 +60,6 @@
       z-index: 1;
     }
 
-    /* Yuqori panel */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -99,7 +98,18 @@
       margin-top: 3px;
     }
 
-    /* Taymer */
+    .guest-banner {
+      background: rgba(6, 214, 160, 0.14);
+      border: 1px solid rgba(6, 214, 160, 0.35);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #b8ffea;
+      margin-bottom: 12px;
+      text-align: center;
+      display: none;
+    }
+
     .timer-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -131,18 +141,9 @@
       padding: 7px 4px;
     }
 
-    .t-val {
-      font-size: 20px;
-      font-weight: 900;
-    }
+    .t-val { font-size: 20px; font-weight: 900; }
+    .t-lbl { font-size: 10px; color: var(--muted); margin-top: 1px; }
 
-    .t-lbl {
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-
-    /* Archa sahnasi */
     .stage {
       background: radial-gradient(circle at 50% 45%, rgba(6, 214, 160, 0.16), rgba(0, 0, 0, 0.32) 75%);
       border: 1px solid var(--border);
@@ -209,9 +210,7 @@
       filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
     }
 
-    .bulb {
-      animation: blink 1.4s infinite alternate;
-    }
+    .bulb { animation: blink 1.4s infinite alternate; }
     .bulb:nth-child(odd) { animation-delay: 0.7s; }
 
     @keyframes blink {
@@ -244,7 +243,6 @@
     }
     .stage-foot b { color: var(--gold); }
 
-    /* Asosiy tugmalar */
     .btn-gold {
       width: 100%;
       background: linear-gradient(135deg, #ffd166 0%, #f77f00 100%);
@@ -294,7 +292,6 @@
 
     .share-strip span { cursor: pointer; }
 
-    /* Progress bar */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -321,18 +318,14 @@
 
     .bar-fill {
       height: 100%;
-      width: 50%;
+      width: 0%;
       background: linear-gradient(90deg, #ef476f, #ffd166, #06d6a0);
       border-radius: 999px;
       transition: width 0.35s ease;
     }
 
-    .prog-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .prog-sub { font-size: 12px; color: var(--muted); }
 
-    /* Tilaklar va Yangi yil kapsulasi */
     .capsule-card {
       background: linear-gradient(135deg, rgba(239, 71, 111, 0.25), rgba(255, 209, 102, 0.15));
       border: 1px solid rgba(255, 143, 163, 0.4);
@@ -346,11 +339,7 @@
       cursor: pointer;
     }
 
-    .cap-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+    .cap-left { display: flex; align-items: center; gap: 11px; }
 
     .cap-icon {
       width: 48px;
@@ -376,7 +365,6 @@
       white-space: nowrap;
     }
 
-    /* Interaktiv mini-o'yin bannerlari */
     .banner {
       background: var(--card);
       border: 1px solid var(--border);
@@ -404,7 +392,6 @@
     .b-title { font-size: 14px; font-weight: 800; }
     .b-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    /* Reyting */
     .rank-head {
       display: flex;
       justify-content: space-between;
@@ -445,7 +432,13 @@
       border-radius: 8px;
     }
 
-    /* Pastki boshqaruv */
+    .empty-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px 6px;
+    }
+
     .bottom-links {
       display: flex;
       flex-direction: column;
@@ -465,7 +458,57 @@
 
     .link-btn.red { color: #ff758f; }
 
-    /* Modal */
+    /* Haqiqiy aylanadigan baraban */
+    .wheel-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 10px auto 16px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      z-index: 5;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+    }
+
+    .wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid var(--gold);
+      background: conic-gradient(
+        #ef476f 0deg 60deg,
+        #06d6a0 60deg 120deg,
+        #118ab2 120deg 180deg,
+        #ffd166 180deg 240deg,
+        #8338ec 240deg 300deg,
+        #fb5607 300deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    }
+
+    .wheel-center {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #081c24;
+      border: 3px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -528,34 +571,32 @@
   <div class="snow-layer" id="snowLayer"></div>
 
   <div class="wrap">
-    <!-- Yuqori boshqaruv -->
     <div class="top-bar">
       <button class="pill-btn" id="soundBtn" onclick="toggleSound()">🔊 Ovoz: ON</button>
       <button class="pill-btn" onclick="openRegionSelect()">📍 <span id="userRegionBadge">Toshkent</span></button>
     </div>
 
-    <!-- Sarlavha -->
+    <div class="guest-banner" id="guestBanner"></div>
+
     <div class="header">
-      <div class="owner-name" id="ownerTitle">Sherozbekning archasi</div>
-      <div class="sub-line" id="subLine">✨ 4 ta do'stingiz archangizni bezadi</div>
+      <div class="owner-name" id="ownerTitle">Mening archam</div>
+      <div class="sub-line" id="subLine">✨ Do'stlaringizni taklif qiling va archani bezang</div>
     </div>
 
-    <!-- Jonli taymer -->
     <div class="timer-box">
       <div class="timer-head">⏳ Yangi yilgacha qoldi</div>
       <div class="timer-cols">
-        <div class="t-cell"><div class="t-val" id="dVal">23</div><div class="t-lbl">kun</div></div>
-        <div class="t-cell"><div class="t-val" id="hVal">21</div><div class="t-lbl">soat</div></div>
-        <div class="t-cell"><div class="t-val" id="mVal">48</div><div class="t-lbl">daq</div></div>
-        <div class="t-cell"><div class="t-val" id="sVal">10</div><div class="t-lbl">son</div></div>
+        <div class="t-cell"><div class="t-val" id="dVal">00</div><div class="t-lbl">kun</div></div>
+        <div class="t-cell"><div class="t-val" id="hVal">00</div><div class="t-lbl">soat</div></div>
+        <div class="t-cell"><div class="t-val" id="mVal">00</div><div class="t-lbl">daq</div></div>
+        <div class="t-cell"><div class="t-val" id="sVal">00</div><div class="t-lbl">son</div></div>
       </div>
     </div>
 
-    <!-- Interaktiv Archa Sahnasi -->
     <div class="stage">
       <div class="stage-top">
-        <div class="tier-badge" id="tierBadge">🥈 Kumush archa • 2-daraja</div>
-        <button class="theme-switch" onclick="cycleTheme()">🎨 Dizaynni almashtirish</button>
+        <div class="tier-badge" id="tierBadge">🌱 Boshlang'ich archa • 1-daraja</div>
+        <button class="theme-switch" onclick="cycleTheme()">🎨 Dizayn</button>
       </div>
 
       <div class="tree-box">
@@ -565,7 +606,6 @@
           <polygon id="tLayer1" points="110,12 42,88 178,88" fill="#167956" />
           <polygon id="tLayer2" points="110,48 28,136 192,136" fill="#126648" />
           <polygon id="tLayer3" points="110,88 16,184 204,184" fill="#0d523a" />
-          <!-- Miltillovchi chiroqlar -->
           <circle class="bulb" cx="85" cy="68" r="3.5" fill="#ffd166" />
           <circle class="bulb" cx="135" cy="68" r="3.5" fill="#ef476f" />
           <circle class="bulb" cx="65" cy="116" r="4" fill="#06d6a0" />
@@ -579,14 +619,13 @@
         <div class="toys-layer" id="toysLayer"></div>
       </div>
 
-      <div class="stage-foot" id="stageFoot">Archa bezaklari: <b>5 ta</b> • yana 35 ta joy bo'sh</div>
+      <div class="stage-foot" id="stageFoot">Archa bezaklari: <b>0 ta</b> • yana 40 ta joy bo'sh</div>
     </div>
 
-    <!-- Ulashish va bezash tugmalari -->
     <button class="btn-gold" onclick="shareInvite()">📣 Do'stlar va guruhlarga ulashish</button>
 
     <div class="grid-2">
-      <button class="btn-glass" onclick="openQuizModal()">🎯 Archani bezash (Test)</button>
+      <button class="btn-glass" onclick="startQuizFlow()">🎯 Archani bezash (10 savol)</button>
       <button class="btn-glass" onclick="openNameModal()">✏️ Ismni o'zgartirish</button>
     </div>
 
@@ -596,127 +635,146 @@
       <span onclick="copyLink()">📋 Havola nusxasi</span>
     </div>
 
-    <!-- Daraja progress -->
     <div class="card">
       <div class="prog-head">
-        <span id="curTier">🥈 Kumush archa</span>
-        <span id="nxtTier">🥇 Oltin archa</span>
+        <span id="curTier">🌱 1-daraja</span>
+        <span id="nxtTier">🥈 Kumush archa</span>
       </div>
       <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
-      <div class="prog-sub" id="progSub">Yana 5 ta o'yinchoq → 🥇 Oltin archa</div>
+      <div class="prog-sub" id="progSub">Yana 5 ta o'yinchoq → 🥈 Kumush archa</div>
     </div>
 
-    <!-- Tilaklar va 2027 Kapsulasi -->
     <div class="capsule-card" onclick="openCapsuleModal()">
       <div class="cap-left">
         <div class="cap-icon">🎁</div>
         <div>
           <div class="cap-title">Tilaklar va 2027 Kapsulasi</div>
-          <div class="cap-sub" id="capsuleSub">3 ta tilak · 1-yanvarda ochiladi</div>
+          <div class="cap-sub" id="capsuleSub">0 ta tilak · 1-yanvarda ochiladi</div>
         </div>
       </div>
       <div class="lock-tag">🔒 Muhrlangan</div>
     </div>
 
-    <!-- Qorbobo Barabani (Lucky Spin) -->
     <div class="banner spin" onclick="openSpinModal()">
       <div class="b-left">
         <div class="b-ico">🎡</div>
         <div>
-          <div class="b-title">Qorbobo Barabani (Bepul sovg'a)</div>
-          <div class="b-desc">Aylantiring va noyob o'yinchoq yutib oling!</div>
+          <div class="b-title">Qorbobo Barabani</div>
+          <div class="b-desc" id="spinSubText">Bepul urinishlar: 2 ta · Do'st chaqirib ko'paytiring</div>
         </div>
       </div>
       <div>›</div>
     </div>
 
-    <!-- Viloyatlar bellashuvi -->
     <div class="banner region" onclick="openRegionsModal()">
       <div class="b-left">
         <div class="b-ico">🏙️</div>
         <div>
           <div class="b-title">Viloyatlar bellashuvi</div>
-          <div class="b-desc">Viloyatingiz reytingini ko'ring va ball qo'shing</div>
+          <div class="b-desc">Viloyatingizni belgilang va natijani ko'ring</div>
         </div>
       </div>
       <div>›</div>
     </div>
 
-    <!-- Kim meni yaxshi biladi? -->
+    <!-- Faqat foydalanuvchining o'zi chaqirgan do'stlari -->
     <div class="card">
       <div class="rank-head">
-        <div style="font-size:15px;font-weight:800;">🏆 Kim meni yaxshi biladi?</div>
-        <div class="pill-btn" id="guestsBadge">4</div>
+        <div style="font-size:15px;font-weight:800;">👥 Mening do'stlarim va mehmonlar</div>
+        <div class="pill-btn" id="guestsBadge">0</div>
       </div>
-      <div id="rankList">
-        <div class="rank-row">
-          <div class="r-left">
-            <div class="ava">A</div>
-            <div>
-              <div class="r-name">🥇 Azamat</div>
-              <div class="r-note">«Yangi yil omadli kelsin!»</div>
-            </div>
-          </div>
-          <div class="r-pts">7/7 (100%)</div>
-        </div>
-        <div class="rank-row">
-          <div class="r-left">
-            <div class="ava">D</div>
-            <div>
-              <div class="r-name">🥈 Dilshodbek</div>
-              <div class="r-note">«Zo'r kayfiyat tilayman!»</div>
-            </div>
-          </div>
-          <div class="r-pts">5/7 (71%)</div>
-        </div>
-        <div class="rank-row">
-          <div class="r-left">
-            <div class="ava">M</div>
-            <div>
-              <div class="r-name">🥉 Madina</div>
-              <div class="r-note">«Orzularing amalga oshsin!»</div>
-            </div>
-          </div>
-          <div class="r-pts">4/7 (57%)</div>
-        </div>
-      </div>
+      <div id="rankList"></div>
     </div>
 
-    <!-- Pastki tugmalar -->
     <div class="bottom-links">
       <button class="link-btn" onclick="openWriteWishModal()">💌 Kapsulaga o'z tilagimni muhrlash</button>
-      <button class="link-btn" onclick="resetTree()">🔄 Archani qaytadan yasash</button>
+      <button class="link-btn" onclick="simulateReferralFriend()">🎁 Referal do'st qo'shildi (+1 sovg'a & spin)</button>
       <button class="link-btn red" onclick="clearTree()">🗑️ Barcha bezaklarni olib tashlash</button>
     </div>
   </div>
 
-  <!-- Modal -->
   <div class="modal-bg" id="modalBg" onclick="bgClose(event)">
     <div class="modal-card" id="modalCard"></div>
   </div>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
-    let ownerName = "Sherozbek";
-    let userRegion = "Toshkent";
-    let soundOn = true;
-    let themeIndex = 0;
-    let capsuleWishes = [
-      "Azamat: Yangi yilda eng katta maqsadlaringga yetish!",
-      "Dilshodbek: 2027-yil omad va baraka olib kelsin!",
-      "Madina: Doim shunday quvnoq va zo'r bo'lib yur!"
-    ];
+    const urlParams = new URLSearchParams(window.location.search);
 
     if (tg) {
       tg.ready();
       tg.expand();
-      if (tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
-        ownerName = tg.initDataUnsafe.user.first_name;
+    }
+
+    const tgUser = tg?.initDataUnsafe?.user;
+    const activeUid = urlParams.get("uid") || (tgUser ? String(tgUser.id) : "local_user");
+    const storageKey = "archa_2027_clean_" + activeUid;
+
+    const defaultState = {
+      ownerName: urlParams.get("owner_name") || tgUser?.first_name || "Do'stim",
+      userRegion: "Toshkent",
+      soundOn: true,
+      themeIndex: 0,
+      toys: ["🎁"],
+      freeSpins: 2,          // Tekin sovg'a limiti (2 ta bepul aylanish)
+      referralBonusSpins: 0, // Referal do'st kirganda qo'shiladigan sovg'a/aylanish
+      capsuleWishes: [],
+      friends: [],           // Faqat haqiqiy qo'shilgan do'stlar: { name, note, score }
+      quizIndex: 0,
+      quizScore: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
       }
     }
 
+    let state = loadState();
+    let wheelAngle = 0;
+    let isSpinning = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // URL parametrlaridan do'st/mehmon ma'lumotini qabul qilish
+    (function ingestUrlGuests() {
+      const incomingGuests = (urlParams.get("guests") || "").split(",").map(s => s.trim()).filter(Boolean);
+      const viewerName = (urlParams.get("viewer_name") || "").trim();
+      const refCode = (urlParams.get("ref") || "").trim();
+
+      let addedAny = false;
+      incomingGuests.forEach(gName => {
+        if (gName && gName !== state.ownerName && !state.friends.some(f => f.name === gName)) {
+          state.friends.push({ name: gName, note: "Archaga mehmon bo'lib kirdi", score: "+1" });
+          addedAny = true;
+        }
+      });
+
+      if (viewerName && viewerName !== state.ownerName && !state.friends.some(f => f.name === viewerName)) {
+        state.friends.push({ name: viewerName, note: "Havola orqali qo'shildi", score: "+1" });
+        addedAny = true;
+      }
+
+      if (refCode || addedAny) {
+        state.referralBonusSpins += 1;
+        state.toys.push("🌟");
+        const banner = document.getElementById("guestBanner");
+        banner.style.display = "block";
+        banner.innerText = `🎉 Referal/do'st ulanishi aniqlandi! Archaga 🌟 bezak va +1 sovg'a aylanishi qo'shildi.`;
+      }
+      saveState();
+    })();
+
     function playChime(freq = 660) {
-      if (!soundOn) return;
+      if (!state.soundOn) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -734,21 +792,141 @@
     }
 
     function toggleSound() {
-      soundOn = !soundOn;
-      document.getElementById("soundBtn").innerText = soundOn ? "🔊 Ovoz: ON" : "🔇 Ovoz: OFF";
-      if (soundOn) playChime(740);
+      state.soundOn = !state.soundOn;
+      saveState();
+      refreshUI();
+      if (state.soundOn) playChime(740);
     }
 
-    function refreshHeader() {
-      document.getElementById("ownerTitle").innerText = ownerName + "ning archasi";
-      document.getElementById("userRegionBadge").innerText = userRegion;
-      document.getElementById("capsuleSub").innerText = `${capsuleWishes.length} ta tilak · 1-yanvarda ochiladi`;
-    }
-    refreshHeader();
+    const themes = [
+      ["#167956", "#126648", "#0d523a"],
+      ["#2b6cb0", "#2c5282", "#1a365d"],
+      ["#b7791f", "#975a16", "#744210"],
+    ];
 
-    // Qor parchalari
+    function applyTheme() {
+      const c = themes[state.themeIndex % themes.length];
+      document.getElementById("tLayer1").setAttribute("fill", c[0]);
+      document.getElementById("tLayer2").setAttribute("fill", c[1]);
+      document.getElementById("tLayer3").setAttribute("fill", c[2]);
+    }
+
+    function cycleTheme() {
+      state.themeIndex = (state.themeIndex + 1) % themes.length;
+      saveState();
+      applyTheme();
+      playChime(580);
+    }
+
+    const spots = [
+      { top: "14%", left: "44%" }, { top: "28%", left: "32%" }, { top: "28%", left: "58%" },
+      { top: "44%", left: "24%" }, { top: "46%", left: "46%" }, { top: "44%", left: "68%" },
+      { top: "64%", left: "16%" }, { top: "66%", left: "36%" }, { top: "66%", left: "56%" },
+      { top: "64%", left: "74%" }, { top: "82%", left: "22%" }, { top: "82%", left: "46%" },
+      { top: "82%", left: "68%" },
+    ];
+    const pool = ["🎁", "🔔", "🧸", "🎀", "🕯️", "❄️", "🌟", "🎉", "👑", "🍭", "💎"];
+
+    function totalSpinsLeft() {
+      return Math.max(0, state.freeSpins) + Math.max(0, state.referralBonusSpins);
+    }
+
+    function renderToysAndProgress() {
+      const layer = document.getElementById("toysLayer");
+      layer.innerHTML = "";
+      state.toys.forEach((em, idx) => {
+        const s = spots[idx % spots.length];
+        const d = document.createElement("div");
+        d.className = "toy-item";
+        d.innerText = em;
+        d.style.top = s.top;
+        d.style.left = s.left;
+        layer.appendChild(d);
+      });
+
+      const count = state.toys.length;
+      const leftSpots = Math.max(0, 40 - count);
+      document.getElementById("stageFoot").innerHTML = `Archa bezaklari: <b>${count} ta</b> • yana ${leftSpots} ta joy bo'sh`;
+
+      const pct = Math.min(100, Math.round((count / 10) * 100));
+      document.getElementById("barFill").style.width = pct + "%";
+
+      if (count >= 10) {
+        document.getElementById("tierBadge").innerText = "👑 Qirollik archa • 3-daraja";
+        document.getElementById("curTier").innerText = "🥇 Oltin archa";
+        document.getElementById("nxtTier").innerText = "👑 Maksimal";
+        document.getElementById("progSub").innerText = "Archa eng yuqori darajaga chiqdi 🔥";
+      } else if (count >= 5) {
+        document.getElementById("tierBadge").innerText = "🥈 Kumush archa • 2-daraja";
+        document.getElementById("curTier").innerText = "🥈 Kumush archa";
+        document.getElementById("nxtTier").innerText = "🥇 Oltin archa";
+        document.getElementById("progSub").innerText = `Yana ${10 - count} ta o'yinchoq → 🥇 Oltin archa`;
+      } else {
+        document.getElementById("tierBadge").innerText = "🌱 Boshlang'ich archa • 1-daraja";
+        document.getElementById("curTier").innerText = "🌱 1-daraja";
+        document.getElementById("nxtTier").innerText = "🥈 Kumush archa";
+        document.getElementById("progSub").innerText = `Yana ${5 - count} ta o'yinchoq → 🥈 Kumush archa`;
+      }
+    }
+
+    function renderFriends() {
+      const list = document.getElementById("rankList");
+      document.getElementById("guestsBadge").innerText = String(state.friends.length);
+
+      if (!state.friends.length) {
+        list.innerHTML = `<div class="empty-note">Hali hech kim qo'shilmagan. Havola yuboring — archangizga kirgan do'stlaringiz shu yerda chiqadi.</div>`;
+        document.getElementById("subLine").innerText = "✨ Do'stlaringizni taklif qiling va archani bezang";
+        return;
+      }
+
+      document.getElementById("subLine").innerText = `✨ ${state.friends.length} ta do'stingiz archangizga qo'shildi`;
+      list.innerHTML = state.friends.map((f, i) => `
+        <div class="rank-row">
+          <div class="r-left">
+            <div class="ava">${(f.name || "D")[0].toUpperCase()}</div>
+            <div>
+              <div class="r-name">#${i + 1} ${escapeHtml(f.name)}</div>
+              <div class="r-note">${escapeHtml(f.note || "Mehmon")}</div>
+            </div>
+          </div>
+          <div class="r-pts">${escapeHtml(f.score || "+1")}</div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function refreshUI() {
+      document.getElementById("soundBtn").innerText = state.soundOn ? "🔊 Ovoz: ON" : "🔇 Ovoz: OFF";
+      document.getElementById("ownerTitle").innerText = state.ownerName + "ning archasi";
+      document.getElementById("userRegionBadge").innerText = state.userRegion;
+      document.getElementById("capsuleSub").innerText = `${state.capsuleWishes.length} ta tilak · 1-yanvarda ochiladi`;
+      document.getElementById("spinSubText").innerText =
+        `Bepul limit: ${state.freeSpins} ta · Referal bonus: ${state.referralBonusSpins} ta`;
+      applyTheme();
+      renderToysAndProgress();
+      renderFriends();
+    }
+
+    function addToy(specificEmoji) {
+      const em = specificEmoji || pool[state.toys.length % pool.length];
+      state.toys.push(em);
+      saveState();
+      renderToysAndProgress();
+      playChime(780);
+    }
+
+    function clearTree() {
+      state.toys = [];
+      saveState();
+      renderToysAndProgress();
+    }
+
+    // Qor va taymer
     const snow = document.getElementById("snowLayer");
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 28; i++) {
       const f = document.createElement("div");
       f.className = "flake";
       f.innerText = "❄";
@@ -759,7 +937,6 @@
       snow.appendChild(f);
     }
 
-    // Taymer
     function tickTimer() {
       const target = new Date("2027-01-01T00:00:00").getTime();
       const diff = Math.max(0, target - Date.now());
@@ -771,150 +948,154 @@
     setInterval(tickTimer, 1000);
     tickTimer();
 
-    // Archa mavzulari
-    const themes = [
-      ["#167956", "#126648", "#0d523a"], // Klassik yashil
-      ["#2b6cb0", "#2c5282", "#1a365d"], // Qorli ko'k
-      ["#b7791f", "#975a16", "#744210"], // Qirollik oltin
-    ];
-
-    function cycleTheme() {
-      themeIndex = (themeIndex + 1) % themes.length;
-      const c = themes[themeIndex];
-      document.getElementById("tLayer1").setAttribute("fill", c[0]);
-      document.getElementById("tLayer2").setAttribute("fill", c[1]);
-      document.getElementById("tLayer3").setAttribute("fill", c[2]);
-      playChime(580);
-    }
-
-    // O'yinchoqlar
-    const spots = [
-      { top: "14%", left: "44%" },
-      { top: "28%", left: "32%" },
-      { top: "28%", left: "58%" },
-      { top: "44%", left: "24%" },
-      { top: "46%", left: "46%" },
-      { top: "44%", left: "68%" },
-      { top: "64%", left: "16%" },
-      { top: "66%", left: "36%" },
-      { top: "66%", left: "56%" },
-      { top: "64%", left: "74%" },
-      { top: "82%", left: "22%" },
-      { top: "82%", left: "46%" },
-      { top: "82%", left: "68%" },
-    ];
-
-    const pool = ["🎁", "🔔", "🧸", "🎀", "🕯️", "❄️", "🌟", "🎉", "👑", "🍭", "💎"];
-    let toys = ["🎁", "🔔", "🧸", "🎀", "🌟"];
-
-    function renderToys() {
-      const layer = document.getElementById("toysLayer");
-      layer.innerHTML = "";
-      toys.forEach((em, idx) => {
-        const s = spots[idx % spots.length];
-        const d = document.createElement("div");
-        d.className = "toy-item";
-        d.innerText = em;
-        d.style.top = s.top;
-        d.style.left = s.left;
-        layer.appendChild(d);
-      });
-
-      const count = toys.length;
-      const leftSpots = Math.max(0, 40 - count);
-      document.getElementById("stageFoot").innerHTML = `Archa bezaklari: <b>${count} ta</b> • yana ${leftSpots} ta joy bo'sh`;
-
-      const pct = Math.min(100, Math.round((count / 10) * 100));
-      document.getElementById("barFill").style.width = pct + "%";
-
-      if (count >= 10) {
-        document.getElementById("tierBadge").innerText = "👑 Qirollik archa • 3-daraja";
-        document.getElementById("curTier").innerText = "🥇 Oltin archa";
-        document.getElementById("nxtTier").innerText = "👑 Maksimal";
-        document.getElementById("progSub").innerText = "Tabriklaymiz! Archangiz eng yuqori darajada 🔥";
-      } else {
-        document.getElementById("tierBadge").innerText = "🥈 Kumush archa • 2-daraja";
-        document.getElementById("curTier").innerText = "🥈 Kumush archa";
-        document.getElementById("nxtTier").innerText = "🥇 Oltin archa";
-        document.getElementById("progSub").innerText = `Yana ${10 - count} ta o'yinchoq → 🥇 Oltin archa`;
-      }
-    }
-    renderToys();
-
-    function addToy(specificEmoji) {
-      const em = specificEmoji || pool[toys.length % pool.length];
-      toys.push(em);
-      renderToys();
-      playChime(780);
-    }
-
-    function resetTree() {
-      toys = ["🎁", "🔔", "🧸"];
-      renderToys();
-    }
-
-    function clearTree() {
-      toys = [];
-      renderToys();
-    }
-
-    // Modal tizimi
+    // Modal yordamchilari
     function openModal(html) {
       document.getElementById("modalCard").innerHTML = html;
       document.getElementById("modalBg").classList.add("open");
     }
-
     function closeModal() {
+      if (isSpinning) return;
       document.getElementById("modalBg").classList.remove("open");
     }
-
     function bgClose(e) {
       if (e.target.id === "modalBg") closeModal();
     }
 
-    function openQuizModal() {
+    // 10 ta har xil savol (bir xil savol qotib qolmaydi)
+    const QUIZ_BANK = [
+      { q: "Yangi yil kechasini eng yaxshi qanday o'tkazish mumkin?", opts: ["🎉 Do'stlar davrasida", "🏠 Uyda shinam muhitda", "✈️ Sayohatda"], ans: 0 },
+      { q: "Qish faslining qaysi jihati bayram kayfiyatini beradi?", opts: ["☃️ Qor va sovuq havo", "☕️ Issiq choy va chiroqlar", "🎆 Mushakbozlik"], ans: 1 },
+      { q: "2027-yilda qaysi maqsad birinchi o'rinda bo'lishi kerak?", opts: ["🚀 O'sish va yangi loyiha", "💪 Sog'lik va intizom", "🌍 Sayohat va tajriba"], ans: 0 },
+      { q: "Soat 00:00 bo'lganda birinchi nima qilish foydali?", opts: ["🌟 Aniq niyat qilish", "❤️ Yaqinlarni tabriklash", "📸 Xotira saqlash"], ans: 1 },
+      { q: "Archaning eng asosiy bezagi nima?", opts: ["⭐ Yuqoridagi yulduz", "💡 Miltillovchi chiroqlar", "🎁 Tagidagi sovg'alar"], ans: 0 },
+      { q: "Yangi yil sovg'asida nima muhimroq?", opts: ["🕵️‍♂️ Kutilmagan sir", "⚡ Foydaliligi", "💌 Samimiy tilak"], ans: 2 },
+      { q: "Qaysi rang 2027-yil uslubiga mos?", opts: ["🎄 Zumrad va oltin", "🌌 Tungi ko'k va kumush", "❤️ Qizil va oq"], ans: 0 },
+      { q: "Do'stlarga qanday xabar eng yoqimli?", opts: ["🔥 Qiziqarli chorlov", "🎁 Sovg'ali taklif", "😂 Quvnoq hazil"], ans: 1 },
+      { q: "Yangi yil kapsulasiga nima yashirish kerak?", opts: ["🎯 Yillik reja", "💌 Dil izhori", "🔮 Kelajak tilagi"], ans: 2 },
+      { q: "Archani boyitishning eng tez yo'li qaysi?", opts: ["👥 Do'stlarni chaqirish", "🎡 Baraban aylantirish", "🎯 Savollarni yakunlash"], ans: 0 },
+    ];
+
+    function startQuizFlow() {
+      state.quizScore = 0;
+      renderQuizStep(state.quizIndex % QUIZ_BANK.length, 0);
+    }
+
+    function renderQuizStep(bankIdx, stepNum) {
+      if (stepNum >= 10) {
+        state.quizIndex = (state.quizIndex + 1) % QUIZ_BANK.length;
+        saveState();
+        openModal(`
+          <div style="font-size:44px;margin-bottom:8px;">🎄🏆</div>
+          <div class="m-title">10 ta savol yakunlandi!</div>
+          <div class="m-text">To'g'ri javoblar: <b>${state.quizScore}/10</b>.<br>Archangizga yangi bezaklar qo'shildi!</div>
+          <button class="btn-gold" onclick="closeModal()">Davom etish</button>
+        `);
+        return;
+      }
+
+      const item = QUIZ_BANK[(bankIdx + stepNum) % QUIZ_BANK.length];
+      const buttonsHtml = item.opts.map((opt, idx) =>
+        `<button class="opt-btn" onclick="answerQuiz(${bankIdx}, ${stepNum}, ${idx === item.ans})">${escapeHtml(opt)}</button>`
+      ).join("");
+
       openModal(`
-        <div class="m-title">🎯 Do'stlik testi</div>
-        <div class="m-text">${ownerName}ga qaysi fasl ko'proq yoqadi?</div>
-        <button class="opt-btn" onclick="checkQuiz(true)">⛄ Qish</button>
-        <button class="opt-btn" onclick="checkQuiz(false)">☀️ Yoz</button>
-        <button class="opt-btn" onclick="checkQuiz(false)">🌸 Bahor</button>
+        <div class="m-title">🎯 Savol ${stepNum + 1}/10</div>
+        <div class="m-text">${escapeHtml(item.q)}</div>
+        ${buttonsHtml}
       `);
     }
 
-    function checkQuiz(ok) {
-      if (ok) {
+    function answerQuiz(bankIdx, stepNum, isCorrect) {
+      if (isCorrect) {
+        state.quizScore += 1;
         addToy();
-        openModal(`
-          <div style="font-size:44px;margin-bottom:8px;">✅🎄</div>
-          <div class="m-title">To'g'ri topdingiz!</div>
-          <div class="m-text">Archaga yangi o'yinchoq ilindi!</div>
-          <button class="btn-gold" onclick="closeModal()">Ajoyib!</button>
-        `);
       } else {
-        openModal(`
-          <div style="font-size:44px;margin-bottom:8px;">😅</div>
-          <div class="m-title">Biroz adashdingiz!</div>
-          <div class="m-text">Yana bir bor urinib ko'ring!</div>
-          <button class="btn-gold" onclick="closeModal()">Yopish</button>
-        `);
+        addToy("❄️");
       }
+      saveState();
+      renderQuizStep(bankIdx, stepNum + 1);
     }
 
+    // Haqiqiy aylanadigan Qorbobo Barabani (limit bilan)
+    const SPIN_PRIZES = [
+      { emoji: "👑", label: "Qirollik Toji", deg: 30 },
+      { emoji: "💎", label: "Olmos O'yinchoq", deg: 90 },
+      { emoji: "🎁", label: "Sirli Kapsula", deg: 150 },
+      { emoji: "🌟", label: "Oltin Yulduz", deg: 210 },
+      { emoji: "🔔", label: "Bayram Qo'ng'irog'i", deg: 270 },
+      { emoji: "🧸", label: "Qorbobo Ayig'i", deg: 330 },
+    ];
+
     function openSpinModal() {
-      const prizes = [
-        { emoji: "👑", label: "Qirollik Toji" },
-        { emoji: "💎", label: "Olmos O'yinchoq" },
-        { emoji: "🎁", label: "Sirli Sovg'a" },
-        { emoji: "🌟", label: "Oltin Yulduz" },
-      ];
-      const won = prizes[Math.floor(Math.random() * prizes.length)];
-      addToy(won.emoji);
+      const left = totalSpinsLeft();
       openModal(`
-        <div style="font-size:48px;margin-bottom:8px;">🎡✨</div>
-        <div class="m-title">Tabriklaymiz!</div>
-        <div class="m-text">Sizga <b>${won.emoji} ${won.label}</b> tushdi va darhol archangizga ilindi!</div>
-        <button class="btn-gold" onclick="closeModal()">Qabul qilish</button>
+        <div class="m-title">🎡 Qorbobo Barabani</div>
+        <div class="m-text" id="spinStatus">Qolgan urinishlar: <b>${left} ta</b> (Tekin limit: ${state.freeSpins}, Referal: ${state.referralBonusSpins})</div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer">🔻</div>
+          <div class="wheel-disc" id="wheelDisc">
+            <div class="wheel-center">2027</div>
+          </div>
+        </div>
+        <button class="btn-gold" id="spinActionBtn" onclick="spinWheelNow()">${left > 0 ? "🎯 Barabanni aylantirish" : "🔒 Limit tugadi — Do'st chaqiring"}</button>
+        <button class="opt-btn" onclick="closeModal()">Yopish</button>
+      `);
+    }
+
+    function spinWheelNow() {
+      if (isSpinning) return;
+      if (totalSpinsLeft() <= 0) {
+        openModal(`
+          <div style="font-size:42px;margin-bottom:8px;">🔒🎡</div>
+          <div class="m-title">Bepul sovg'a limiti tugadi!</div>
+          <div class="m-text">Sovg'alar cheksiz berilmaydi. Qo'shimcha sovg'a va baraban olish uchun do'stingizni chaqiring yoki referal qo'shing.</div>
+          <button class="btn-gold" onclick="shareInvite()">📣 Do'st chaqirish</button>
+          <button class="opt-btn" onclick="closeModal()">Yopish</button>
+        `);
+        return;
+      }
+
+      isSpinning = true;
+      if (state.referralBonusSpins > 0) {
+        state.referralBonusSpins -= 1;
+      } else {
+        state.freeSpins -= 1;
+      }
+
+      const chosen = SPIN_PRIZES[Math.floor(Math.random() * SPIN_PRIZES.length)];
+      wheelAngle += 1440 + chosen.deg;
+      const disc = document.getElementById("wheelDisc");
+      if (disc) disc.style.transform = `rotate(${wheelAngle}deg)`;
+      playChime(620);
+
+      setTimeout(() => {
+        isSpinning = false;
+        addToy(chosen.emoji);
+        saveState();
+        refreshUI();
+        openModal(`
+          <div style="font-size:48px;margin-bottom:8px;">${chosen.emoji}</div>
+          <div class="m-title">Baraban to'xtadi: ${chosen.label}!</div>
+          <div class="m-text">Yangi bezak archangizga ilindi.<br>Qolgan urinishlar: <b>${totalSpinsLeft()} ta</b></div>
+          <button class="btn-gold" onclick="closeModal()">Qabul qilish</button>
+        `);
+      }, 3250);
+    }
+
+    // Referal orqali yangi sovg'a qo'shish (sinov va real ulanish uchun)
+    function simulateReferralFriend() {
+      const sampleNames = ["Jasur", "Laylo", "Timur", "Madinaxon", "Sardor", "Kamola"];
+      const picked = sampleNames.find(n => !state.friends.some(f => f.name === n)) || ("Do'st #" + (state.friends.length + 1));
+      state.friends.push({ name: picked, note: "Referal orqali qo'shildi", score: "+1 sovg'a" });
+      state.referralBonusSpins += 1;
+      addToy("👑");
+      saveState();
+      refreshUI();
+      openModal(`
+        <div style="font-size:44px;margin-bottom:8px;">🎁🤝</div>
+        <div class="m-title">Referal sovg'asi qo'shildi!</div>
+        <div class="m-text"><b>${escapeHtml(picked)}</b> referal orqali qo'shildi — archaga 👑 bezak va barabanga <b>+1 qo'shimcha aylanish</b> berildi!</div>
+        <button class="btn-gold" onclick="closeModal()">Zo'r!</button>
       `);
     }
 
@@ -923,9 +1104,8 @@
         <div style="font-size:44px;margin-bottom:8px;">🎁🔒</div>
         <div class="m-title">2027-yil Kapsulasi muhrlangan!</div>
         <div class="m-text">
-          Kapsula ichida <b>${capsuleWishes.length} ta tilak</b> saqlanmoqda.<br><br>
-          📅 Ochilish sanasi: <b>2027-yil 1-yanvar, 00:00</b><br>
-          O'sha kuni barcha tilaklar o'qishga ochiladi!
+          Kapsula ichida <b>${state.capsuleWishes.length} ta tilak</b> saqlanmoqda.<br><br>
+          📅 Ochilish sanasi: <b>2027-yil 1-yanvar, 00:00</b>
         </div>
         <button class="btn-gold" onclick="closeModal()">Tushunarli</button>
       `);
@@ -934,8 +1114,8 @@
     function openWriteWishModal() {
       openModal(`
         <div class="m-title">💌 2027-yilga tilak muhrlash</div>
-        <div class="m-text">Yangi yil kuni ochiladigan kapsulaga o'z tilagingizni yozib qo'ying:</div>
-        <input class="m-input" id="wishInput" type="text" placeholder="Masalan: 2027-yilda katta yutuqlarga erishaman!" maxlength="80" />
+        <div class="m-text">Kapsulaga o'z tilagingizni yozib qoldiring:</div>
+        <input class="m-input" id="wishInput" type="text" placeholder="2027-yilda katta yutuqlarga erishaman!" maxlength="80" />
         <button class="btn-gold" onclick="saveWish()">Kapsulaga muhrlash 🔒</button>
       `);
     }
@@ -943,8 +1123,9 @@
     function saveWish() {
       const val = document.getElementById("wishInput").value.trim();
       if (val) {
-        capsuleWishes.push(`${ownerName}: ${val}`);
-        refreshHeader();
+        state.capsuleWishes.push(`${state.ownerName}: ${val}`);
+        saveState();
+        refreshUI();
         playChime(820);
       }
       closeModal();
@@ -954,7 +1135,7 @@
       openModal(`
         <div class="m-title">✏️ Ismni o'zgartirish</div>
         <div class="m-text">Archada ko'rinadigan ismni kiriting:</div>
-        <input class="m-input" id="nameInp" type="text" value="${ownerName}" maxlength="20" />
+        <input class="m-input" id="nameInp" type="text" value="${escapeHtml(state.ownerName)}" maxlength="20" />
         <button class="btn-gold" onclick="saveName()">Saqlash</button>
       `);
     }
@@ -962,8 +1143,9 @@
     function saveName() {
       const v = document.getElementById("nameInp").value.trim();
       if (v) {
-        ownerName = v;
-        refreshHeader();
+        state.ownerName = v;
+        saveState();
+        refreshUI();
       }
       closeModal();
     }
@@ -975,45 +1157,46 @@
     }
 
     function setRegion(r) {
-      userRegion = r;
-      refreshHeader();
+      state.userRegion = r;
+      saveState();
+      refreshUI();
       closeModal();
     }
 
     function openRegionsModal() {
       openModal(`
         <div class="m-title">🏙️ Viloyatlar bellashuvi</div>
-        <div class="m-text" style="text-align:left;">
-          🥇 <b>Toshkent</b> — 1,840 archa<br>
-          🥈 <b>Samarqand</b> — 1,290 archa<br>
-          🥉 <b>Farg'ona</b> — 1,115 archa<br>
-          4️⃣ <b>Andijon</b> — 940 archa<br><br>
-          Sizning tanlovingiz: <b>📍 ${userRegion}</b>
-        </div>
+        <div class="m-text">Tanlangan viloyatingiz: <b>📍 ${escapeHtml(state.userRegion)}</b><br>Archa bezaklaringiz: <b>${state.toys.length} ta</b></div>
         <button class="btn-gold" onclick="closeModal()">Yopish</button>
       `);
     }
 
+    function getShareUrl() {
+      return `https://t.me/archa_new_bot?start=tree_${encodeURIComponent(activeUid)}`;
+    }
+
     function copyLink() {
-      const link = `https://t.me/archa_new_bot`;
-      navigator.clipboard.writeText(`🎄 ${ownerName}ning archasini bezashga kir! ${link}`);
+      const link = getShareUrl();
+      navigator.clipboard?.writeText(`🎄 ${state.ownerName}ning archasini bezashga kir! ${link}`);
       openModal(`
         <div style="font-size:40px;margin-bottom:8px;">📋</div>
         <div class="m-title">Havola nusxalandi!</div>
-        <div class="m-text">Endi uni do'stlaringizga va guruhlarga tashlashingiz mumkin.</div>
+        <div class="m-text">${escapeHtml(link)}</div>
         <button class="btn-gold" onclick="closeModal()">Tayyor</button>
       `);
     }
 
     function shareInvite() {
-      const url = "https://t.me/archa_new_bot";
-      const text = `🎄 ${ownerName}ning archasini bezashga kir! Savollarni top va 2027-yil kapsulasiga tilak qoldir!`;
+      const url = getShareUrl();
+      const text = `🎄 ${state.ownerName}ning archasini bezashga kir! Savollarni top, sirli sovg'ani och va 2027-yil kapsulasiga tilak qoldir!`;
       if (tg && tg.openTelegramLink) {
         tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
       } else {
         copyLink();
       }
     }
+
+    refreshUI();
   </script>
 </body>
 </html>
